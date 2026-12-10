@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oriz-learning",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "base_path": "/learning",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true
+}

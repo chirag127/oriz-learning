@@ -1,0 +1,23 @@
+{
+  "id": "/learning/",
+  "name": "Oriz Learning",
+  "short_name": "Oriz Learn",
+  "description": "Free NCERT textbook directory, spaced-repetition flashcards, timed mock tests, and chapter study guides that run in your browser.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/learning/",
+  "scope": "/learning/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/learning/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
