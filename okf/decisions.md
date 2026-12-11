@@ -31,6 +31,9 @@ updated: 2026-12-11
   the prompts, so gpt4free, GrexLabs and AI Horde are skipped. Pollinations, on-device tiers and own keys can
   answer. `LEARNING_AI_FEATURES` in `lib/ai.ts` is the list to pass to `AiSettingsPanel features` on the
   shared settings page. This app renders no settings panel itself; the header gear links to `oriz.in/settings/`.
+- Kit update (2026-12-11, layout 0.2.1, ai-settings 0.2.1, kit 4c246dd): ai-settings fixes the List button
+  name (WCAG 2.5.3) and the render-time localStorage reads behind React #418. This app had no local
+  workarounds for either, and it has no header search box, so no CSS was removed.
 - No ads anywhere in this app yet; AI screens must stay ad-free when ads are added.
 - Short-answer grading is a keyword rubric from model answers (no AI).
 

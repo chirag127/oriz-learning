@@ -9,8 +9,8 @@ an optional AI study helper. Read `okf/index.md` first.
 
 - Next.js 16.5.1 App Router, `output: 'export'`, `basePath: '/learning'`, `trailingSlash: true`, webpack build.
 - React 19, Tailwind 4, shadcn-style components, Lucide icons, system font, light and dark.
-- Shell from `@chirag127/layout` 0.2.0 (collapsible sidebar rail); AI from `@chirag127/oz-ai` 3.0.0 and
-  `@chirag127/ai-settings` 0.2.0. The oriz-kit tarballs (kit HEAD 83c9487) are vendored in `vendor/`
+- Shell from `@chirag127/layout` 0.2.1 (collapsible sidebar rail); AI from `@chirag127/oz-ai` 3.0.0 and
+  `@chirag127/ai-settings` 0.2.1. The oriz-kit tarballs (kit HEAD 4c246dd) are vendored in `vendor/`
   (`file:` dependencies) until they are on npm. Delete `.next` before a build after a kit update.
 - Cloudflare Worker, static assets only (`wrangler.jsonc`, `assets.base_path` `/learning`, no `main`).
 - TypeScript strict, Biome, Vitest, Playwright with axe. pnpm 12, Node 22.14 or newer.
