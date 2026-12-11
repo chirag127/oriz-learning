@@ -25,6 +25,12 @@ updated: 2026-12-11
 
 - The AI helper is optional and asks for consent once per device (`@chirag127/ai-settings`).
 - Gemini is removed from the order and forced off in `lib/ai.ts` for every request.
+- Kit move (2026-12-11, oz-ai 3.0.0, ai-settings 0.2.0, layout 0.2.0): the helper uses the default chain
+  (gpt4free, Pollinations, GrexLabs, on-device, own keys) minus Gemini, and forwards the user's timeouts,
+  retries and Ollama URL. Feature id `learning-ai-tutor` has a `no-log` privacy floor because children type
+  the prompts, so gpt4free, GrexLabs and AI Horde are skipped. Pollinations, on-device tiers and own keys can
+  answer. `LEARNING_AI_FEATURES` in `lib/ai.ts` is the list to pass to `AiSettingsPanel features` on the
+  shared settings page. This app renders no settings panel itself; the header gear links to `oriz.in/settings/`.
 - No ads anywhere in this app yet; AI screens must stay ad-free when ads are added.
 - Short-answer grading is a keyword rubric from model answers (no AI).
 

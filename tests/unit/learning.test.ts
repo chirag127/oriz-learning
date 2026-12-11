@@ -1,4 +1,13 @@
+import { defaultSettings } from '@chirag127/ai-settings';
+import { allowsPrivacy } from '@chirag127/oz-ai';
 import { describe, expect, it } from 'vitest';
+import {
+  AI_TUTOR_FEATURE,
+  AI_TUTOR_FLOOR,
+  LEARNING_AI_FEATURES,
+  learningChain,
+  tutorPrivacy,
+} from '@/lib/ai';
 import { DECKS } from '@/lib/content/decks';
 import { bestOfFive, cgpaToPercent, marksNeeded, percentage, percentToCgpa, weightedGpa } from '@/lib/grades';
 import {
@@ -187,5 +196,37 @@ describe('study storage and SEO', () => {
       })['@type'],
     ).toBe('HowTo');
     expect(buildFaqJsonLd([{ question: 'Q', answer: 'A' }])['@type']).toBe('FAQPage');
+  });
+});
+
+describe('learning AI safety and privacy floor', () => {
+  it('blocks Gemini and forwards timeouts, retries and ollamaUrl from settings', () => {
+    const base = defaultSettings();
+    const chain = learningChain({
+      ...base,
+      enabled: { ...base.enabled, gemini: true },
+      ollamaUrl: 'http://localhost:11434',
+      timeouts: { pollinations: 12_000 },
+      retries: { pollinations: 2 },
+    });
+    expect(chain.order).not.toContain('gemini');
+    expect(chain.enabled?.gemini).toBe(false);
+    expect(chain.ollamaUrl).toBe('http://localhost:11434');
+    expect(chain.timeouts?.pollinations).toBe(12_000);
+    expect(chain.retries?.pollinations).toBe(2);
+  });
+
+  it('keeps at least the no-log privacy floor for the study helper', () => {
+    const base = defaultSettings();
+    expect(AI_TUTOR_FLOOR).toBe('no-log');
+    expect(LEARNING_AI_FEATURES).toEqual([
+      { id: AI_TUTOR_FEATURE, label: 'Learning: AI study helper', floor: 'no-log' },
+    ]);
+    expect(tutorPrivacy({ ...base, featurePrivacy: { [AI_TUTOR_FEATURE]: 'any' } })).toBe('no-log');
+    expect(tutorPrivacy({ ...base, featurePrivacy: { [AI_TUTOR_FEATURE]: 'local' } })).toBe('local');
+    expect(allowsPrivacy('g4f', 'no-log')).toBe(false);
+    expect(allowsPrivacy('grexlabs', 'no-log')).toBe(false);
+    expect(allowsPrivacy('pollinations', 'no-log')).toBe(true);
+    expect(allowsPrivacy('chrome-ai', 'no-log')).toBe(true);
   });
 });

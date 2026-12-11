@@ -18,6 +18,15 @@ type Task = keyof typeof TASKS;
 
 const MAX_INPUT = 2000;
 
+/** The fallback shown when no AI service that meets the privacy level could answer. */
+export const AI_BUSY_MESSAGE =
+  'No private AI service could answer right now. Try again in a minute, or turn on an on-device model in Settings.';
+
+function aiErrorMessage(e: unknown): string {
+  if (e instanceof Error && /^All AI providers/.test(e.message)) return AI_BUSY_MESSAGE;
+  return e instanceof Error && e.message ? e.message : AI_BUSY_MESSAGE;
+}
+
 export function AiTutor() {
   const consent = useAiConsent();
   const [task, setTask] = useState<Task>('explain');
@@ -51,8 +60,7 @@ export function AiTutor() {
         setOutput(text);
       }
     } catch (e) {
-      if (!ctl.signal.aborted)
-        setError(e instanceof Error ? e.message : 'All AI services are busy. Try again soon.');
+      if (!ctl.signal.aborted) setError(aiErrorMessage(e));
     } finally {
       if (abort.current === ctl) setBusy(false);
     }
